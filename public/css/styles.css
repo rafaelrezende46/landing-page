@@ -222,6 +222,10 @@ nav {
     min-height: calc(100vh - 80px);
     position: relative;
     overflow: hidden;
+    background: radial-gradient(ellipse at 20% 50%, rgba(233, 30, 99, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(33, 150, 243, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 60% 80%, rgba(255, 193, 7, 0.05) 0%, transparent 50%),
+                var(--dark);
 }
 
 .swiper {
@@ -493,8 +497,9 @@ nav {
 }
 
 .tech-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 2rem;
     max-width: 1200px;
     margin: 0 auto;
@@ -503,6 +508,7 @@ nav {
 }
 
 .tech-item {
+    flex: 0 0 120px;
     background: var(--surface-variant);
     border-radius: 12px;
     padding: 2rem;
@@ -567,6 +573,24 @@ nav {
     height: 250px;
     position: relative;
     overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.portfolio-image-icon {
+    font-size: 6rem;
+    color: rgba(255, 255, 255, 0.25);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.portfolio-item:hover .portfolio-image-icon {
+    color: rgba(255, 255, 255, 0.15);
+    transform: translate(-50%, -50%) scale(1.1);
 }
 
 .portfolio-image:nth-child(1) { background: var(--primary-pink); }
