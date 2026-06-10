@@ -367,6 +367,14 @@ nav {
     color: white;
 }
 
+.card-icon {
+    font-size: 2rem;
+}
+
+.card-label {
+    font-weight: 600;
+}
+
 @keyframes float {
     0%, 100% { transform: translateY(0px); }
     50% { transform: translateY(-20px); }

@@ -1,7 +1,15 @@
-import express from 'express';
+import express, { Request, Response, NextFunction } from 'express';
 import path from 'path';
 import compression from 'compression';
 import helmet from 'helmet';
+
+interface ContactBody {
+  name: string;
+  email: string;
+  phone?: string;
+  message: string;
+  service: string;
+}
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -35,7 +43,7 @@ app.get('/', (_req, res) => {
 });
 
 // API routes for contact form
-app.post('/api/contact', (req, res) => {
+app.post('/api/contact', (req: Request<object, object, ContactBody>, res: Response) => {
   const { name, email, phone, message, service } = req.body;
   
   // Here you would typically:
@@ -61,7 +69,7 @@ app.post('/api/contact', (req, res) => {
 });
 
 // Error handling middleware
-app.use((err: any, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
   console.error(err.stack);
   res.status(500).json({ 
     success: false, 
